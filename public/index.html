@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI StudyMate — Modern Education Platform</title>
+  <meta name="description" content="Master Frontend Programming & Languages (Korean, Russian, English) with real-time AI error diagnosis, interactive feedback, and Click/Payme subscriptions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       ENTRANCE GREETING ANIMATION
+       ============================================================ -->
+  <div id="welcomeOverlay">
+    <div class="welcome-content">
+      <div class="welcome-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <span>Next-Gen AI Learning Matrix</span>
+      </div>
+      <h1 class="welcome-title">Welcome to AI StudyMate</h1>
+      <p class="welcome-subtitle">Learn Frontend Web Development & Languages (한국어, Русский, English). Real-time AI error detection, adaptive lessons, and flawless progress tracking.</p>
+      <button id="enterPlatformBtn" class="welcome-btn">
+        <span>Enter Learning Studio</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align: middle; margin-left: 6px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <span class="brand-name">AI StudyMate</span>
+      <span class="brand-badge">PRO AI</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a class="nav-link active" data-target="learn-section">Studio</a></li>
+        <li><a class="nav-link" data-target="lessons-section">Interactive Lessons</a></li>
+        <li><a class="nav-link" data-target="pricing-section">Subscriptions</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-controls">
+      <!-- Interface Language Selector -->
+      <select id="appUiLang" class="lang-select" title="Interface Language">
+        <option value="en">English (EN)</option>
+        <option value="ru">Русский (RU)</option>
+        <option value="ko">한국어 (KO)</option>
+      </select>
+
+      <!-- Theme Toggle (Dark / Light) -->
+      <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme" aria-label="Toggle dark and light mode">
+        <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <!-- User Subscription Status / Upgrade CTA -->
+      <button id="subStatusBtn" class="primary-btn" onclick="openSubscribeModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="userPlanBadge">Free Tier</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT CONTAINER
+       ============================================================ -->
+  <main class="container">
+
+    <!-- HERO HEADER -->
+    <section class="section-hero">
+      <div class="hero-pill">Intelligent Education Platform</div>
+      <h1 class="hero-h1">Learn Programming & Languages with AI</h1>
+      <p class="hero-desc">Interactive Frontend web coding sandbox and multilingual masterclasses in Korean, Russian, and English. The AI detects errors, explains why, and gives real-world examples.</p>
+      
+      <!-- MODE SWITCH TABS -->
+      <div class="mode-tabs">
+        <button id="tabFrontend" class="mode-tab active" onclick="switchMode('frontend')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Frontend Programming</span>
+        </button>
+        <button id="tabLanguages" class="mode-tab" onclick="switchMode('languages')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>Language Academy (KO, RU, EN)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STUDIO 1: FRONTEND CODE PLAYGROUND
+         ============================================================ -->
+    <section id="frontendStudio" class="learning-section">
+      <div class="studio-grid">
+        <!-- Editor Column -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>Code Editor (HTML / CSS / JavaScript)</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="icon-btn" onclick="loadSampleCode('buggy')" title="Load Code with Bugs">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </button>
+              <button class="icon-btn" onclick="loadSampleCode('clean')" title="Load Modern Example">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <textarea id="codeEditor" class="editor-textarea" spellcheck="false" placeholder="Type or paste HTML/CSS/JS code here..."></textarea>
+          
+          <div class="panel-actions">
+            <button class="icon-btn" onclick="runLivePreview()" style="width: auto; padding: 6px 14px; gap: 6px;" title="Render Preview">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Run Preview</span>
+            </button>
+            <button id="analyzeCodeBtn" class="primary-btn" onclick="diagnoseCode()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>AI Detect & Teach Errors</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Preview Column -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+              <span>Live Browser Sandbox Output</span>
+            </div>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Real-time DOM</span>
+          </div>
+          <iframe id="livePreviewFrame" class="code-preview-frame" sandbox="allow-scripts allow-modals"></iframe>
+          <div class="panel-actions">
+            <span style="font-size: 0.8rem; color: var(--text-secondary);">Isolated sandbox with console capture</span>
+            <button class="icon-btn" onclick="clearEditor()" title="Reset Editor">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Diagnosis & Feedback Section -->
+      <div id="aiDiagnosisPanel" class="ai-diagnosis-box" style="display: none;">
+        <div class="diagnosis-header">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="brand-icon" style="width: 32px; height: 32px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <div>
+              <h3 id="diagnosisTitle" style="font-size: 1.1rem; font-weight: 700;">AI Code Analysis</h3>
+              <span id="aiModelBadge" style="font-size: 0.75rem; color: var(--text-muted);">Powered by Gemini 3.7 Flash</span>
+            </div>
+          </div>
+          <span id="statusBadge" class="badge-status error">Issues Detected</span>
+        </div>
+
+        <p id="diagnosisExplanation" style="color: var(--text-secondary); margin-bottom: 1rem;"></p>
+        
+        <div id="issuesList" style="margin-bottom: 1.5rem;"></div>
+
+        <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">Corrected Code & Educational Examples:</h4>
+        <div class="code-comparison">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--success);">Fixed Clean Code</span>
+              <button class="icon-btn" onclick="applyCorrectedCode()" style="width: auto; height: 26px; padding: 0 8px; font-size: 0.75rem;">Apply to Editor</button>
+            </div>
+            <pre id="correctedCodeBlock" class="code-block"></pre>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--accent-primary);">Educational Reference Demo</span>
+              <button class="icon-btn" onclick="applyExampleCode()" style="width: auto; height: 26px; padding: 0 8px; font-size: 0.75rem;">Load Demo</button>
+            </div>
+            <pre id="exampleCodeBlock" class="code-block"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STUDIO 2: MULTILINGUAL LANGUAGE ACADEMY
+         ============================================================ -->
+    <section id="languagesStudio" class="learning-section" style="display: none;">
+      <!-- Language Pill Switchers -->
+      <div class="language-selector-pills">
+        <button class="lang-pill active" onclick="setTargetLanguage('ko')">
+          <span>🇰🇷 한국어 (Korean)</span>
+        </button>
+        <button class="lang-pill" onclick="setTargetLanguage('ru')">
+          <span>🇷🇺 Русский (Russian)</span>
+        </button>
+        <button class="lang-pill" onclick="setTargetLanguage('en')">
+          <span>🇬🇧 English</span>
+        </button>
+      </div>
+
+      <div class="lang-workspace">
+        <!-- Input & Practice Card -->
+        <div class="panel-card" style="padding: 1.5rem;">
+          <div class="panel-title" style="margin-bottom: 1rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span id="langStudioTitle">Korean Practice Arena</span>
+          </div>
+
+          <div class="lang-input-area">
+            <label class="form-label" id="langInputLabel">Enter a sentence in Korean to practice:</label>
+            <textarea id="langTextInput" class="form-input" rows="4" placeholder="Type in Korean, Russian, or English..." style="resize: vertical;"></textarea>
+
+            <div>
+              <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 6px;">Try an intentional error to see the AI tutor teach you:</span>
+              <div id="quickPromptChips" class="prompt-suggestions"></div>
+            </div>
+
+            <button id="analyzeLangBtn" class="primary-btn" onclick="submitLanguagePractice()" style="align-self: flex-start; margin-top: 0.5rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>Analyze Grammar & Learn</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback & Examples Card -->
+        <div class="panel-card" style="padding: 1.5rem;">
+          <div class="panel-title" style="margin-bottom: 1rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Tutor Feedback & Natural Examples</span>
+          </div>
+
+          <div id="langResultContainer">
+            <div style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 8px; opacity: 0.6;"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <p>Type a sentence or select a quick prompt on the left to start learning with the AI.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SUBSCRIPTION & PRICING SECTION (CLICK & PAYME)
+         ============================================================ -->
+    <section id="pricingSection" style="margin-top: 5rem;">
+      <div class="section-hero">
+        <div class="hero-pill">Plans & Access</div>
+        <h2 class="hero-h1">Transparent, Friction-Free Subscriptions</h2>
+        <p class="hero-desc">Start free or unlock unlimited AI diagnostics with Uzbekistan's top payment providers: Click and Payme. Zero conflict guarantee.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free Starter -->
+        <div class="pricing-card">
+          <h3 style="font-size: 1.3rem; font-weight: 700;">Free Starter</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Essential tools for curious beginners</p>
+          <div class="plan-price">
+            0 <span>UZS</span>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Forever Free</span>
+          
+          <ul class="features-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Basic Frontend HTML/CSS Sandbox</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 5 AI Error Diagnosis checks / day</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Beginner Korean, Russian, English vocabulary</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Community Discord support</li>
+          </ul>
+
+          <button class="primary-btn" style="background: var(--bg-glass); border: 1px solid var(--border-color); color: var(--text-primary);" onclick="selectCurrentPlan('free')">
+            Current Plan
+          </button>
+        </div>
+
+        <!-- Pro Monthly -->
+        <div class="pricing-card featured">
+          <div class="card-top-badge">Most Popular</div>
+          <h3 style="font-size: 1.3rem; font-weight: 700;">Pro Monthly</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Full Frontend & Languages mastery</p>
+          <div class="plan-price">
+            120,000 <span>UZS / mo</span>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--accent-primary); margin-bottom: 1rem;">Instant Activation via Click & Payme</span>
+          
+          <ul class="features-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Unlimited AI Error Detection & Live Fix</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Complete Frontend Stack: JS, CSS, React</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Full Korean, Russian, English Academy</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Real-time AI Dialogue Simulator</li>
+          </ul>
+
+          <button class="primary-btn" onclick="startCheckout('pro_monthly', 'Pro Monthly', 120000)">
+            Upgrade with Click / Payme
+          </button>
+        </div>
+
+        <!-- Pro Annual VIP -->
+        <div class="pricing-card">
+          <h3 style="font-size: 1.3rem; font-weight: 700;">Pro Annual VIP</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">For committed lifelong learners</p>
+          <div class="plan-price">
+            990,000 <span>UZS / yr</span>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--success); margin-bottom: 1rem;">Save 30% on yearly plan</span>
+          
+          <ul class="features-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Everything included in Pro Monthly</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Official Course Completion Certificate</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Downloadable offline workbooks & guides</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Priority VIP 24/7 Telegram mentor</li>
+          </ul>
+
+          <button class="primary-btn" style="background: linear-gradient(135deg, #10b981, #059669);" onclick="startCheckout('pro_yearly', 'Pro Annual VIP', 990000)">
+            Get VIP Yearly
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ADMIN TELEMETRY & REPORTING PANEL
+         ============================================================ -->
+    <section id="adminSection" style="margin-top: 5rem;">
+      <div class="admin-view">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div class="hero-pill" style="margin-bottom: 0.5rem;">Live Telemetry & CRM</div>
+            <h2 style="font-size: 1.8rem; font-weight: 800;">Real-Time Admin Intelligence</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Live visitor calculations, active sessions, Click & Payme revenue breakdown, and user logs.</p>
+          </div>
+          <button class="icon-btn" onclick="refreshAdminData()" style="width: auto; padding: 8px 16px; gap: 8px;" title="Refresh Metrics">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <span>Live Sync</span>
+          </button>
+        </div>
+
+    <!-- ============================================================
+         INTERACTIVE LESSONS: ENGLISH & KOREAN (ANIMATED)
+         ============================================================ -->
+    <section id="lessonsSection" style="margin-top: 5rem;">
+      <div class="section-hero">
+        <div class="hero-pill">Guided Curriculum</div>
+        <h2 class="hero-h1">Interactive Lessons: English & Korean</h2>
+        <p class="hero-desc">Bite-sized, animated interactive lessons. Learn core grammar, spot frequent traps, and test your understanding with instant feedback.</p>
+      </div>
+
+      <div class="lessons-container">
+        <!-- LESSON 1: ENGLISH -->
+        <div class="lesson-card">
+          <span class="lesson-badge">🇬🇧 English Module 01</span>
+          <div class="lesson-card-header">
+            <h3 class="lesson-title">Mastering Subject-Verb Agreement</h3>
+          </div>
+          <p class="lesson-desc">One of the most frequent errors in English exams and everyday conversations is mixing third-person singular verbs with plural subjects.</p>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-number">1</div>
+              <div class="step-title">The "He / She / It" Rule</div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">
+              In the Present Simple, always add <strong>-s</strong> or <strong>-es</strong> for singular subjects:
+              <br/>
+              <span style="color: var(--danger); text-decoration: line-through;">❌ She work every day.</span>
+              <br/>
+              <span style="color: var(--success); font-weight: 600;">✔ She works every day.</span>
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-number">2</div>
+              <div class="step-title">Negative Auxiliary Trap</div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">
+              Use <strong>does not (doesn't)</strong> + base verb (without -s):
+              <br/>
+              <span style="color: var(--success); font-weight: 600;">✔ He doesn't understand the error.</span>
+            </p>
+          </div>
+
+          <!-- Interactive Micro Quiz -->
+          <div class="quiz-interactive">
+            <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-primary);">
+              Quick Challenge: Choose the correct sentence:
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-btn" onclick="checkLessonQuiz(this, 'en', false)">A) My brother live in Seoul.</button>
+              <button class="quiz-btn" onclick="checkLessonQuiz(this, 'en', true)">B) My brother lives in Seoul.</button>
+              <button class="quiz-btn" onclick="checkLessonQuiz(this, 'en', false)">C) My brother don't lives in Seoul.</button>
+              <button class="quiz-btn" onclick="checkLessonQuiz(this, 'en', false)">D) My brother living in Seoul.</button>
+            </div>
+            <div id="quizFeedbackEn" class="quiz-feedback"></div>
+          </div>
+        </div>
+
+        <!-- LESSON 2: KOREAN -->
+        <div class="lesson-card">
+          <span class="lesson-badge">🇰🇷 한국어 Module 01</span>
+          <div class="lesson-card-header">
+            <h3 class="lesson-title">Korean Subject vs Topic Particles</h3>
+          </div>
+          <p class="lesson-desc">Mastering 은/는 (Topic / Contrast) and 이/가 (Subject / Specific focus). The foundational building block of natural Korean sentences.</p>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-number">1</div>
+              <div class="step-title">은 / 는 (Topic & Contrast)</div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">
+              Use <strong>는</strong> after a vowel, <strong>은</strong> after a consonant. Used to state known topics or contrasts:
+              <br/>
+              <span style="color: var(--success); font-weight: 600;">✔ 저는 학생이에요 (As for me, I am a student).</span>
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-number">2</div>
+              <div class="step-title">이 / 가 (New Info & Focus)</div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">
+              Use <strong>이</strong> after a consonant, <strong>가</strong> after a vowel. Emphasizes WHO or WHAT performed the action:
+              <br/>
+              <span style="color: var(--success); font-weight: 600;">✔ 비가 와요 (Rain is falling).</span>
+            </p>
+          </div>
+
+          <!-- Interactive Micro Quiz -->
+          <div class="quiz-interactive">
+            <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-primary);">
+              Quick Challenge: Fill the blank: "저___ 한국어를 배워요" (I learn Korean):
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-btn" onclick="checkLessonQuiz(this, 'ko', true)">A) 는 (저 is vowel-ending)</button>
+              <button class="quiz-btn" onclick="checkLessonQuiz(this, 'ko', false)">B) 은 (Consonant-ending)</button>
+              <button class="quiz-btn" onclick="checkLessonQuiz(this, 'ko', false)">C) 을 (Object particle)</button>
+              <button class="quiz-btn" onclick="checkLessonQuiz(this, 'ko', false)">D) 에 (Location particle)</button>
+            </div>
+            <div id="quizFeedbackKo" class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SUBSCRIPTION & PRICING SECTION (CLICK & PAYME)
+         ============================================================ -->
+    <section id="pricingSection" style="margin-top: 5rem;">
+      <div class="section-hero">
+        <div class="hero-pill">Plans & Access</div>
+        <h2 class="hero-h1">Transparent, Friction-Free Subscriptions</h2>
+        <p class="hero-desc">Start free or unlock unlimited AI diagnostics with Uzbekistan's top payment providers: Click and Payme. Zero conflict guarantee.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free Starter -->
+        <div class="pricing-card">
+          <h3 style="font-size: 1.3rem; font-weight: 700;">Free Starter</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Essential tools for curious beginners</p>
+          <div class="plan-price">
+            0 <span>UZS</span>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Forever Free</span>
+          
+          <ul class="features-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Basic Frontend HTML/CSS Sandbox</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 5 AI Error Diagnosis checks / day</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Beginner Korean, Russian, English vocabulary</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Community Discord support</li>
+          </ul>
+
+          <button class="primary-btn" style="background: var(--bg-glass); border: 1px solid var(--border-color); color: var(--text-primary);" onclick="selectCurrentPlan('free')">
+            Current Plan
+          </button>
+        </div>
+
+        <!-- Pro Monthly -->
+        <div class="pricing-card featured">
+          <div class="card-top-badge">Most Popular</div>
+          <h3 style="font-size: 1.3rem; font-weight: 700;">Pro Monthly</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Full Frontend & Languages mastery</p>
+          <div class="plan-price">
+            120,000 <span>UZS / mo</span>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--accent-primary); margin-bottom: 1rem;">Instant Activation via Click & Payme</span>
+          
+          <ul class="features-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Unlimited AI Error Detection & Live Fix</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Complete Frontend Stack: JS, CSS, React</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Full Korean, Russian, English Academy</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Real-time AI Dialogue Simulator</li>
+          </ul>
+
+          <button class="primary-btn" onclick="startCheckout('pro_monthly', 'Pro Monthly', 120000)">
+            Upgrade with Click / Payme
+          </button>
+        </div>
+
+        <!-- Pro Annual VIP -->
+        <div class="pricing-card">
+          <h3 style="font-size: 1.3rem; font-weight: 700;">Pro Annual VIP</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">For committed lifelong learners</p>
+          <div class="plan-price">
+            990,000 <span>UZS / yr</span>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--success); margin-bottom: 1rem;">Save 30% on yearly plan</span>
+          
+          <ul class="features-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Everything included in Pro Monthly</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Official Course Completion Certificate</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Downloadable offline workbooks & guides</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Priority VIP 24/7 Telegram mentor</li>
+          </ul>
+
+          <button class="primary-btn" style="background: linear-gradient(135deg, #10b981, #059669);" onclick="startCheckout('pro_yearly', 'Pro Annual VIP', 990000)">
+            Get VIP Yearly
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECURED PRIVATE ADMIN PANEL (ACCESSIBLE ONLY BY YOU)
+         ============================================================ -->
+    <section id="adminSection" style="margin-top: 5rem; display: none;">
+      <div class="admin-view">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div class="hero-pill" style="margin-bottom: 0.5rem; background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.3);">
+              Private Admin Telemetry & CRM
+            </div>
+            <h2 style="font-size: 1.8rem; font-weight: 800;">Administrator Intelligence Hub</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Protected portal: live visitor statistics, active learner sessions, Click & Payme revenue breakdown.</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="icon-btn" onclick="refreshAdminData()" style="width: auto; padding: 8px 16px; gap: 8px;" title="Refresh Metrics">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              <span>Live Sync</span>
+            </button>
+            <button class="icon-btn" onclick="adminLogout()" style="width: auto; padding: 8px 14px; gap: 6px; color: var(--danger);" title="Lock Admin Portal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Lock</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Key Telemetry Metrics -->
+        <div class="admin-kpis">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Visitors Entered</span>
+            <span id="kpiTotalVisitors" class="kpi-value">0</span>
+            <span id="kpiTotalPageviews" class="kpi-sub">0 total page interactions</span>
+          </div>
+
+          <div class="kpi-card" style="border-left: 3px solid var(--accent-primary);">
+            <span class="kpi-label">Actively Learning Now</span>
+            <span id="kpiActiveUsers" class="kpi-value" style="color: #818cf8;">0</span>
+            <span class="kpi-sub">Real-time live heartbeat</span>
+          </div>
+
+          <div class="kpi-card" style="border-left: 3px solid var(--success);">
+            <span class="kpi-label">Paid Subscriptions Sold</span>
+            <span id="kpiPaidSubs" class="kpi-value" style="color: var(--success);">0</span>
+            <span id="kpiConversionRate" class="kpi-sub">0% conversion rate</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">Total Revenue (UZS)</span>
+            <span id="kpiTotalRevenue" class="kpi-value">0 UZS</span>
+            <span id="kpiGatewayBreakdown" class="kpi-sub">Click: 0 | Payme: 0</span>
+          </div>
+        </div>
+
+        <!-- Tables & Activity Breakdown -->
+        <div class="admin-tables-grid">
+          <!-- Active Users & Visitors -->
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Active Real-Time Students</h3>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Session</th>
+                    <th>Current Mode</th>
+                    <th>Status</th>
+                    <th>Last Active</th>
+                  </tr>
+                </thead>
+                <tbody id="activeUsersTableBody">
+                  <tr><td colspan="4" style="text-align: center;">No active students currently</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sold Subscriptions (Click & Payme) -->
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem;">Paid Subscriptions Registry</h3>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student / Email</th>
+                    <th>Plan</th>
+                    <th>Gateway</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="subscriptionsTableBody">
+                  <tr><td colspan="4" style="text-align: center;">Loading subscriptions...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       CHECKOUT MODAL (CLICK & PAYME)
+       ============================================================ -->
+  <div id="checkoutModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="closeCheckoutModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 4px;">Unlock Pro Subscription</h3>
+      <p id="checkoutPlanSubtitle" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Select your preferred payment method in Uzbekistan.</p>
+
+      <!-- Provider selector -->
+      <div class="payment-selector">
+        <button id="selectClickBtn" class="gateway-btn click-btn active" onclick="setPaymentProvider('Click')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span>CLICK</span>
+        </button>
+        <button id="selectPaymeBtn" class="gateway-btn payme-btn" onclick="setPaymentProvider('Payme')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+          <span>PAYME</span>
+        </button>
+      </div>
+
+      <div style="margin: 1.5rem 0 1rem 0;">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="checkoutName" class="form-input" placeholder="e.g. Jasur Alimov" value="Jasur Alimov" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="checkoutEmail" class="form-input" placeholder="e.g. student@example.uz" value="jasur.dev@example.uz" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">UzCard / Humo Card Number</label>
+          <input type="text" id="checkoutCard" class="form-input" placeholder="8600 •••• •••• 1234" value="8600 4912 3456 7890" maxlength="19" />
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding: 10px; background: var(--bg-primary); border-radius: var(--radius-sm);">
+        <span style="font-size: 0.85rem; color: var(--text-secondary);">Total to Pay:</span>
+        <span id="checkoutAmountDisplay" style="font-size: 1.1rem; font-weight: 800; color: var(--accent-primary);">120,000 UZS</span>
+      </div>
+
+      <button id="processPaymentBtn" class="primary-btn" style="width: 100%; justify-content: center; padding: 12px;" onclick="executeCheckout()">
+        Confirm Payment via Click
+      </button>
+
+      <div id="checkoutNotice" style="margin-top: 10px; font-size: 0.75rem; text-align: center; color: var(--text-muted);">
+        Secure SSL 256-bit encrypted transaction. Zero conflict subscription guarantee.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ADMIN AUTHENTICATION MODAL (OWNER ONLY)
+       ============================================================ -->
+  <div id="adminAuthModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 400px;">
+      <button class="modal-close-btn" onclick="closeAdminAuthModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem;">
+        <div class="brand-icon" style="background: linear-gradient(135deg, #ef4444, #b91c1c); width: 34px; height: 34px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3 style="font-size: 1.25rem; font-weight: 800;">Owner Authentication</h3>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">Only you have access to the platform telemetry and revenue calculations.</p>
+
+      <div class="form-group">
+        <label class="form-label">Admin Secret Key</label>
+        <input type="password" id="adminSecretInput" class="form-input" placeholder="Enter admin password..." />
+      </div>
+
+      <div id="adminAuthError" style="color: var(--danger); font-size: 0.8rem; margin-bottom: 10px; display: none;"></div>
+
+      <button id="adminLoginSubmitBtn" class="primary-btn" style="width: 100%; justify-content: center; padding: 10px;" onclick="submitAdminAuth()">
+        Verify & Open Admin Panel
+      </button>
+    </div>
+  </div>
+
+  <!-- Discrete Footer with Hidden Admin Entry Lock -->
+  <footer class="footer">
+    <p>© 2026 AI StudyMate — Next-Generation Interactive Education Platform. All rights reserved.</p>
+    <div style="margin-top: 8px;">
+      <button onclick="openAdminAuthModal()" style="background: none; border: none; color: var(--text-muted); font-size: 0.75rem; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; opacity: 0.6; transition: opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6" title="Owner Access Only">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Owner Portal</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

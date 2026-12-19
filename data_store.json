@@ -1,0 +1,108 @@
+{
+  "stats": {
+    "totalPageviews": 1,
+    "totalVisitors": 1,
+    "activeSessions": 0,
+    "revenueUZS": 240000
+  },
+  "visitors": [
+    {
+      "id": "vis_1789335643215_h24g",
+      "sessionId": "test_student_session",
+      "ip": "::1",
+      "userAgent": "curl/8.7.1",
+      "visitedAt": "2026-09-13T21:40:43.215Z"
+    }
+  ],
+  "activeSessions": {},
+  "subscriptions": [
+    {
+      "id": "sub_click_1789335764293",
+      "userEmail": "jasur.dev@example.uz",
+      "userName": "Jasur Alimov",
+      "plan": "pro_monthly",
+      "planName": "Pro Monthly",
+      "provider": "Click",
+      "amountUZS": 120000,
+      "cardMasked": "**** **** **** 7890",
+      "purchasedAt": "2026-09-13T21:42:44.293Z",
+      "status": "active"
+    },
+    {
+      "id": "sub_click_1789335596446",
+      "userEmail": "rustam.test@mail.uz",
+      "userName": "Rustam",
+      "plan": "pro_monthly",
+      "planName": "Pro Monthly",
+      "provider": "Click",
+      "amountUZS": 120000,
+      "cardMasked": "**** **** **** 9012",
+      "purchasedAt": "2026-09-13T21:39:56.446Z",
+      "status": "active"
+    },
+    {
+      "id": "sub_demo_101",
+      "userEmail": "dilshod.dev@example.uz",
+      "userName": "Dilshod T.",
+      "plan": "pro_monthly",
+      "planName": "Pro Monthly (Frontend + Languages)",
+      "provider": "Click",
+      "amountUZS": 120000,
+      "purchasedAt": "2026-09-12T21:39:26.333Z",
+      "status": "active"
+    },
+    {
+      "id": "sub_demo_102",
+      "userEmail": "malika.study@example.uz",
+      "userName": "Malika K.",
+      "plan": "pro_yearly",
+      "planName": "Pro Yearly Master",
+      "provider": "Payme",
+      "amountUZS": 990000,
+      "purchasedAt": "2026-09-13T09:39:26.337Z",
+      "status": "active"
+    }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free Starter",
+      "priceUZS": 0,
+      "billing": "Forever free",
+      "features": [
+        "Access to basic Frontend syntax exercises",
+        "Daily 5 AI error diagnosis checks",
+        "Korean, Russian, English beginner vocabulary",
+        "Standard community support"
+      ]
+    },
+    {
+      "id": "pro_monthly",
+      "name": "Pro Monthly",
+      "priceUZS": 120000,
+      "billing": "per month",
+      "badge": "Popular",
+      "features": [
+        "Unlimited AI Error Detection & live fix sandbox",
+        "Full Frontend Mastery: HTML5, CSS3, JS ES6+, React",
+        "Full Language Tracks: Korean, Russian & English drills",
+        "Priority Click & Payme instant checkout",
+        "Real-time AI voice & conversation simulator"
+      ]
+    },
+    {
+      "id": "pro_yearly",
+      "name": "Pro Annual VIP",
+      "priceUZS": 990000,
+      "billing": "per year (Save 30%)",
+      "badge": "Best Value",
+      "features": [
+        "Everything in Pro Monthly",
+        "Official Course Completion Certificates",
+        "1-on-1 AI Mentorship prompt customization",
+        "Full offline downloadable study guides",
+        "VIP Telegram assistance & community access"
+      ]
+    }
+  ]
+}
